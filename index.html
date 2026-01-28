@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image Editor - Natural Language</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 AI Image Editor</h1>
+            <p>Edit images using natural language commands</p>
+        </header>
+
+        <div class="main-content">
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                    <div class="upload-placeholder">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>Click to upload an image</p>
+                        <span>or drag and drop</span>
+                    </div>
+                    <img id="previewImage" class="preview-image" style="display: none;">
+                </div>
+            </div>
+
+            <div class="command-section">
+                <label for="commandInput">Enter your editing command:</label>
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="commandInput" 
+                        placeholder="e.g., Remove background, Change color of t-shirt to blue, Add mountains in background"
+                        autocomplete="off"
+                    >
+                    <button id="editButton" class="edit-btn" disabled>Edit Image</button>
+                </div>
+                <div class="example-commands">
+                    <p>Example commands:</p>
+                    <div class="command-chips">
+                        <span class="chip">Remove background</span>
+                        <span class="chip">Change color of t-shirt to red</span>
+                        <span class="chip">Add mountains in background</span>
+                        <span class="chip">Make image brighter</span>
+                        <span class="chip">Apply vintage filter</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <h3>Edited Image:</h3>
+                <div class="result-image-container">
+                    <img id="resultImage" class="result-image">
+                </div>
+                <div class="action-buttons">
+                    <button id="downloadButton" class="download-btn">Download</button>
+                    <button id="resetButton" class="reset-btn">Edit Another</button>
+                </div>
+            </div>
+
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Processing your image...</p>
+            </div>
+
+            <div class="error" id="error" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
